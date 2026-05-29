@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eyes Opened — A Suite of Tools for Women Who Want to Go Deeper With God</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #0f0e0c;
+      --ink-deep:   #080807;
+      --parchment:  #f5efe4;
+      --cream:      #faf6ef;
+      --gold:       #b8924a;
+      --gold-light: #d4aa6a;
+      --gold-pale:  #e8d5b0;
+      --warm-mid:   #6b5c45;
+      --warm-light: #a08060;
+      --text-body:  #2a2318;
+      --text-muted: #7a6a55;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink-deep);
+      color: var(--parchment);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(184,146,74,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(184,146,74,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 20%, rgba(184,146,74,0.03) 0%, transparent 60%);
+    }
+
+    .hero-ornament {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+      margin-bottom: 1rem;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    .hero-ornament::before,
+    .hero-ornament::after {
+      content: '—';
+      margin: 0 1rem;
+      opacity: 0.5;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      color: var(--parchment);
+      margin-bottom: 0.4rem;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.7rem, 6.5vw, 5.5rem);
+      font-weight: 300;
+      color: var(--gold-light);
+      display: block;
+      line-height: 1.05;
+    }
+
+    .hero-verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--gold-pale);
+      opacity: 0.75;
+      margin: 0.75rem 0 0;
+      max-width: 70ch;
+      line-height: 1.6;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+
+    .hero-verse span {
+      display: block;
+      font-style: normal;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      margin-top: 0.6rem;
+      opacity: 0.6;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-deep);
+      background: var(--gold);
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      transition: background 0.3s ease, transform 0.3s ease;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+
+    .hero-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: fadeUp 1s ease 1.2s both;
+    }
+
+    .hero-scroll span {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0 4rem;
+      margin: 0.25rem 0;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.25;
+    }
+
+    .divider-mark {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.4;
+    }
+
+    /* ── MISSION ── */
+    .mission {
+      padding: 2rem 4rem 2.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .mission-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--parchment);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .mission-body {
+      font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+      font-weight: 300;
+      color: var(--gold-pale);
+      opacity: 0.85;
+      max-width: 60ch;
+      margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    .mission-body em {
+      font-style: italic;
+      color: var(--gold-light);
+      opacity: 1;
+    }
+
+    /* ── EMMAUS QUOTE ── */
+    .emmaus {
+      padding: 0.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .emmaus-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .emmaus-inner::before {
+      content: '\201C';
+      position: absolute;
+      top: -2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10rem;
+      line-height: 1;
+      color: var(--gold);
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .emmaus-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--parchment);
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .emmaus-ref {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.6;
+    }
+
+    /* ── APPS SECTION ── */
+    .apps {
+      padding: 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .apps-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .apps-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 400;
+      color: var(--parchment);
+      letter-spacing: 0.06em;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .app-card {
+      background: rgba(245,239,228,0.03);
+      border: 1px solid rgba(184,146,74,0.12);
+      padding: 3.5rem 3rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s ease, border-color 0.4s ease;
+      group: true;
+    }
+
+    .app-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .app-card:hover {
+      background: rgba(184,146,74,0.06);
+      border-color: rgba(184,146,74,0.25);
+    }
+
+    .app-card:hover::before {
+      opacity: 1;
+    }
+
+    .app-number {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      opacity: 0.4;
+      margin-bottom: 2rem;
+    }
+
+    .app-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.85;
+    }
+
+    .app-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--parchment);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .app-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      opacity: 0.75;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .app-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--gold-pale);
+      opacity: 0.7;
+      line-height: 1.8;
+      flex: 1;
+      margin-bottom: 2rem;
+    }
+
+    .app-verse {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.45;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(184,146,74,0.12);
+    }
+
+    .app-link-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .app-card:hover .app-link-text {
+      opacity: 1;
+    }
+
+    .app-link-text::after {
+      content: '→';
+    }
+
+    /* ── WHY SECTION ── */
+    .why {
+      padding: 4rem 4rem;
+      background: rgba(245,239,228,0.02);
+      border-top: 1px solid rgba(184,146,74,0.08);
+      border-bottom: 1px solid rgba(184,146,74,0.08);
+    }
+
+    .why-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .why-inner .section-eyebrow {
+      text-align: center;
+    }
+
+    .why-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      font-weight: 400;
+      color: var(--parchment);
+      line-height: 1.45;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .why-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold-light);
+      line-height: 1.75;
+      text-align: center;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .why-reasons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 3rem;
+      margin-bottom: 0;
+    }
+
+    .why-reason:last-child:nth-child(odd) {
+      grid-column: 1 / 2;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .why-reason {
+      padding-top: 1.25rem;
+    }
+
+    .why-reason-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+      margin-bottom: 0.6rem;
+    }
+
+    .why-reason-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--gold-pale);
+      opacity: 0.8;
+      line-height: 1.8;
+    }
+
+    .why-stat-row {
+      display: flex;
+      gap: 0;
+      border: 1px solid rgba(184,146,74,0.12);
+    }
+
+    .why-stat {
+      flex: 1;
+      padding: 2rem 2.5rem;
+      border-right: 1px solid rgba(184,146,74,0.12);
+      text-align: center;
+    }
+
+    .why-stat:last-child {
+      border-right: none;
+    }
+
+    .why-stat-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    .why-stat-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold-pale);
+      opacity: 0.6;
+      line-height: 1.5;
+    }
+
+    .why-close {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+      font-weight: 400;
+      color: var(--parchment);
+      opacity: 0.85;
+      line-height: 1.9;
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 0;
+    }
+
+    .why-close em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .why-citation {
+      margin-top: 2rem;
+      text-align: center;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--gold-pale);
+      opacity: 0.35;
+    }
+
+    .why-citation a {
+      color: var(--gold-pale);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: opacity 0.3s ease;
+    }
+
+    .why-citation a:hover {
+      opacity: 0.7;
+    }
+
+    /* ── CLOSING CTA ── */
+    .closing {
+      padding: 1rem 4rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(184,146,74,0.06) 0%, transparent 70%);
+    }
+
+    .closing-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 400;
+      color: var(--parchment);
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+      max-width: 20ch;
+      margin: 0 auto 1rem;
+      position: relative;
+    }
+
+    .closing-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--gold-pale);
+      opacity: 0.7;
+      max-width: 40ch;
+      margin: 0 auto 1.5rem;
+      line-height: 1.8;
+      position: relative;
+    }
+
+    .closing-apps {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .closing-link {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      text-decoration: none;
+      border: 1px solid rgba(184,146,74,0.3);
+      padding: 0.85rem 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .closing-link:hover {
+      background: rgba(184,146,74,0.08);
+      border-color: rgba(184,146,74,0.6);
+      color: var(--gold-light);
+    }
+
+    .closing-link.primary {
+      background: var(--gold);
+      color: var(--ink-deep);
+      border-color: var(--gold);
+    }
+
+    .closing-link.primary:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 4rem;
+      border-top: 1px solid rgba(184,146,74,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-wordmark {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.75;
+    }
+
+    .footer-verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold-pale);
+      opacity: 0.75;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      opacity: 0.35;
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-links a:hover { opacity: 0.7; }
+
+    /* ── CAROUSEL ── */
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 1.5rem;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .carousel-card {
+      min-width: 100%;
+      background: rgba(245,239,228,0.03);
+      border: 1px solid rgba(184,146,74,0.12);
+      padding: 2.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .coming-badge {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-deep);
+      background: var(--gold);
+      padding: 0.35rem 0.85rem;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(184,146,74,0.25);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .carousel-dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+    }
+
+    /* ── EMAIL NOTIFY ── */
+    .notify {
+      padding: 1rem 4rem 1rem;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .notify-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-weight: 300;
+      color: var(--gold-pale);
+      opacity: 0.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .notify-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .notify-input {
+      flex: 1;
+      background: rgba(245,239,228,0.05);
+      border: 1px solid rgba(184,146,74,0.25);
+      border-right: none;
+      color: var(--parchment);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      padding: 0.85rem 1.25rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .notify-input::placeholder {
+      color: var(--gold-pale);
+      opacity: 0.35;
+    }
+
+    .notify-input:focus {
+      border-color: rgba(184,146,74,0.6);
+    }
+
+    .notify-btn {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-deep);
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.85rem 1.5rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .notify-btn:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    .notify-confirm {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      opacity: 0.8;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    .footer-ai {
+      text-align: center;
+      padding: 0.75rem 4rem 1.5rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      opacity: 0.3;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 0.8; transform: scaleY(1.15); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.25rem 2rem; }
+      .nav-links { display: none; }
+      .apps-grid { grid-template-columns: 1fr; }
+      .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .mission, .apps, .why, .emmaus, .closing { padding-left: 2rem; padding-right: 2rem; }
+      .why-reasons { grid-template-columns: 1fr; }
+      .why-stat-row { flex-direction: column; }
+      .why-stat { border-right: none; border-bottom: 1px solid rgba(184,146,74,0.12); }
+      .why-stat:last-child { border-bottom: none; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .footer-verse { display: block; }
+      .carousel-card { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO — EYES OPENED BRAND LEAD -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <h1 class="hero-title">
+      Eyes
+      <em>Opened.</em>
+    </h1>
+
+    <p class="hero-verse">
+      Created for women who are hungry for something deeper.<br>A growing suite of apps to help you grow closer to God.
+    </p>
+
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-mark">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- ENGRAVED VERSES — INAUGURAL APP -->
+  <section class="mission">
+    <span class="section-eyebrow">Introducing Our First App</span>
+    <h2 class="mission-heading">
+      Engraved Verses
+    </h2>
+    <p class="mission-body">
+      Sixty-six verses. One from every book of the Bible. Crafted into a beautiful Scripture memorization experience — because the Word you carry inside you goes everywhere you go. <em>Free to use. Ready now.</em>
+    </p>
+    <div style="margin-top:1.5rem;display:flex;flex-direction:column;align-items:center;gap:0.6rem;">
+      <a href="https://yourengravedverses.com" class="hero-cta" style="animation:none;">Explore Engraved Verses</a>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-mark">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- COMING SOON CAROUSEL -->
+  <section class="apps" id="coming-soon">
+    <div class="apps-header">
+      <h2 class="apps-title">More tools on the way to go deeper:</h2>
+    </div>
+
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carouselTrack">
+
+        <!-- Living Tablets -->
+        <div class="carousel-card">
+          <div class="coming-badge">Coming Soon</div>
+          <span class="app-number">01</span>
+          <div class="app-icon">📖</div>
+          <h3 class="app-name">Living Tablets</h3>
+          <p class="app-tagline">Meet God in pages written just for you.</p>
+          <p class="app-desc">
+            An AI-powered devotional builder that creates personalized volumes based on your role, worries, and season of life. Not generic. Not one-size-fits-all. Yours. Read your devotional in the app or order a printed copy to hold in your hands.
+          </p>
+          <span class="app-verse"></span>
+        </div>
+
+        <!-- Tended Flame -->
+        <div class="carousel-card">
+          <div class="coming-badge">Coming Soon</div>
+          <span class="app-number">02</span>
+          <div class="app-icon">🕯</div>
+          <h3 class="app-name">Tended Flame</h3>
+          <p class="app-tagline">Track the rhythms of a life with God.</p>
+          <p class="app-desc">
+            A gentle, Scripture-grounded tool for tracking your spiritual disciplines — prayer, reading, worship, and more. Not a checklist. A compass. Tend the flame daily and watch it grow.
+          </p>
+          <span class="app-verse"></span>
+        </div>
+
+        <!-- Sharpened Sisters -->
+        <div class="carousel-card">
+          <div class="coming-badge">Coming Soon</div>
+          <span class="app-number">03</span>
+          <div class="app-icon">✦</div>
+          <h3 class="app-name">Sharpened Sisters</h3>
+          <p class="app-tagline">Find the woman God put ahead of you on your path.</p>
+          <p class="app-desc">
+            A mentorship matching platform connecting Christian women across generations — because iron sharpens iron, and no woman should walk alone.
+          </p>
+          <span class="app-verse"></span>
+        </div>
+
+      </div>
+
+      <!-- Dots -->
+      <div class="carousel-dots" id="carouselDots">
+        <button class="carousel-dot active" data-index="0"></button>
+        <button class="carousel-dot" data-index="1"></button>
+        <button class="carousel-dot" data-index="2"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-mark">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- EMAIL CAPTURE -->
+  <section class="notify">
+    <p class="notify-label">Be the first to know when a new app is ready.</p>
+    <form class="notify-form" id="notifyForm">
+      <input
+        class="notify-input"
+        type="email"
+        placeholder="Your email address"
+        required
+        aria-label="Email address"
+      />
+      <button class="notify-btn" type="submit">Tell Me!</button>
+    </form>
+    <p class="notify-confirm" id="notifyConfirm">You're on the list. We'll be in touch.</p>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-mark">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- EMMAUS QUOTE -->
+  <section class="emmaus">
+    <div class="emmaus-inner">
+      <p class="emmaus-quote">
+        "Did not our heart burn within us, while he talked with us by the way, and while he opened to us the Scriptures?"
+      </p>
+      <span class="emmaus-ref">Luke 24:32</span>
+    </div>
+  </section>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-mark">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- WHY -->
+  <section class="why">
+    <div class="why-inner">
+      <h2 class="why-heading">
+        Whether you're in the front pew every Sunday<br>
+        or haven't been to church in years — the hunger is the same.
+      </h2>
+
+      <p class="why-lead">
+        You want to know God. Really know him. Not perform faith. Not check boxes. Not consume content about him. You want the kind of encounter that makes your heart burn — like those two disciples on the road to Emmaus who couldn't explain what had happened to them, only that everything felt different afterward.
+      </p>
+
+      <div class="divider" style="margin:1.5rem 0 1.5rem;padding:0;"><div class="divider-line"></div><span class="divider-mark">✦</span><div class="divider-line"></div></div>
+
+      <div class="why-reasons">
+        <div class="why-reason">
+          <p class="why-reason-title">You Want Scripture That Speaks to Your Life</p>
+          <p class="why-reason-body">
+            Not a generic devotional written for no one in particular. Pages that meet you in your actual season — your grief, your questions, your ordinary Tuesday — and deliver the Word in a way that feels personal.
+          </p>
+        </div>
+        <div class="why-reason">
+          <p class="why-reason-title">You Want to Feel Known, Not Just Informed</p>
+          <p class="why-reason-body">
+            You've read the books and done the studies. What you're hungry for is encounter — the sense that God sees you specifically, knows you by name, and has something to engrave on your heart today.
+          </p>
+        </div>
+        <div class="why-reason">
+          <p class="why-reason-title">You Want Growth You Can Actually See</p>
+          <p class="why-reason-body">
+            Spiritual growth can feel invisible. You want to look back and see that you've gone somewhere — that the disciplines you're tending are becoming something real in your life with God.
+          </p>
+        </div>
+        <div class="why-reason">
+          <p class="why-reason-title">You Want Tools Made for How You Actually Live</p>
+          <p class="why-reason-body">
+            Not another thing you have to do. Something you can carry into the margins of your day — the quiet before the house wakes up, the commute, the in-between moments — and find God there.
+          </p>
+        </div>
+        <div class="why-reason">
+          <p class="why-reason-title">You Want to Walk Closely With Other Sisters in Christ</p>
+          <p class="why-reason-body">
+            You need your sisters, and your sisters need you. We'll help you answer God's call to be in fellowship with other believers who understand what it means to be his daughter.
+          </p>
+        </div>
+      </div>
+
+      <div class="divider" style="margin:1.5rem 0;padding:0;"><div class="divider-line"></div><span class="divider-mark">✦</span><div class="divider-line"></div></div>
+
+      <p class="why-close">
+        Eyes Opened exists for every woman who is still hungry — wherever you're coming from. <em>These tools were built for you.</em>
+      </p>
+
+      <div class="divider" style="margin:1.5rem 0 0;padding:0;"><div class="divider-line"></div><span class="divider-mark">✦</span><div class="divider-line"></div></div>
+
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="closing">
+    <div class="closing-bg"></div>
+    <h2 class="closing-heading">
+      Your eyes can be opened, too.
+    </h2>
+    <p class="closing-sub">
+      Start with Engraved Verses — free, beautiful, and ready now. More is on the way.
+    </p>
+    <div class="closing-apps">
+      <a href="https://yourengravedverses.com" class="closing-link primary">Start Memorizing</a>
+    </div>
+
+    <div class="divider" style="margin:1rem 0 0;padding:0;"><div class="divider-line"></div><span class="divider-mark">✦</span><div class="divider-line"></div></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-wordmark">Eyes Opened</span>
+    <span class="footer-verse">"And their eyes were opened, and they knew him…" — Luke 24:31</span>
+    <ul class="footer-links">
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </footer>
+  <div class="footer-ai">Created with the assistance of AI</div>
+
+  <script>
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('.carousel-dot');
+    let current = 0;
+    const total = 3;
+    let autoTimer;
+
+    function goTo(index) {
+      current = (index + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    function startAuto() {
+      autoTimer = setInterval(next, 8000);
+    }
+
+    function resetAuto() {
+      clearInterval(autoTimer);
+      startAuto();
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        goTo(parseInt(dot.dataset.index));
+        resetAuto();
+      });
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    track.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    track.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 40) {
+        diff > 0 ? next() : prev();
+        resetAuto();
+      }
+    }, { passive: true });
+
+    startAuto();
+    // Email notify form — replace with Resend API call on deployment
+    document.getElementById('notifyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('notifyConfirm').style.display = 'block';
+    });
+
+  </script>
+
+</body>
+</html>
